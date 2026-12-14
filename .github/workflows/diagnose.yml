@@ -1,0 +1,32 @@
+name: Diagnose Network
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check internet and proxy
+        env:
+          PROXY_IP: ${{ secrets.PROXY_IP }}
+          PROXY_LOGIN: ${{ secrets.PROXY_LOGIN }}
+          PROXY_PASSWORD: ${{ secrets.PROXY_PASSWORD }}
+        run: |
+          echo "CI env: $CI"
+          echo "PROXY_IP set: $([ -n "$PROXY_IP" ] && echo yes || echo no)"
+          echo "PROXY_LOGIN set: $([ -n "$PROXY_LOGIN" ] && echo yes || echo no)"
+          echo "PROXY_PASSWORD set: $([ -n "$PROXY_PASSWORD" ] && echo yes || echo no)"
+          echo "PROXY_IP length: ${#PROXY_IP}"
+          case "$PROXY_IP" in
+            http://*|https://*|socks5://*) echo "PROXY_IP has protocol: yes" ;;
+            *) echo "PROXY_IP has protocol: no" ;;
+          esac
+
+          echo "--- Direct example.com ---"
+          curl -sS -I --max-time 10 https://example.com | head -n 1 || echo "example.com FAILED"
+
+          echo "--- Direct rutube.ru ---"
+          curl -sS -I --max-time 10 https://rutube.ru | head -n 1 || echo "rutube direct FAILED"
+
+          echo "--- Via proxy rutube.ru ---"
+          curl -sS -I -x "$PROXY_IP" --proxy-user "$PROXY_LOGIN:$PROXY_PASSWORD" --max-time 10 https://rutube.ru | head -n 1 || echo "proxy FAILED"

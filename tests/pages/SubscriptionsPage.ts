@@ -10,7 +10,7 @@ export class SubscriptionsPage extends BasePage {
   }
 
   async open() {
-    await this.page.goto('/my/subscriptions/');
+    await this.page.goto('/my/subscriptions/', { waitUntil: 'domcontentloaded', timeout: 60000 });
   }
 
   async contentHasCorrectAriaSnapshot() {

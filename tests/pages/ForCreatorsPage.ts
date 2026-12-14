@@ -47,7 +47,11 @@ export class ForCreatorsPage extends BasePage {
     this.pageContentLocator = this.page.locator('#___gatsby');
   }
   async open(url: string) {
-    await this.page.goto(url);
+    await this.page.goto(url, {
+      waitUntil: 'domcontentloaded',
+      timeout: 60000,
+    });
+    await this.page.waitForTimeout(3000);
   }
   async pageHasCorrectLayout(screenshotName: string) {
     await this.checkLayoutByScreenshot(this.pageContentLocator, screenshotName);

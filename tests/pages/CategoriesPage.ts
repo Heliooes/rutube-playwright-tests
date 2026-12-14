@@ -10,7 +10,7 @@ export class CategoriesPage extends BasePage {
   }
 
   async open() {
-    await this.page.goto('/categories/');
+    await this.page.goto('/categories/', { waitUntil: 'domcontentloaded', timeout: 60000 });
   }
 
   async contentPageHasCorrectLayout() {

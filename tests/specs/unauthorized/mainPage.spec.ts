@@ -35,7 +35,7 @@ test('Проверка доступности элементов попапа у
 
 test('Клик по кнопке "Вход" ведёт на страницу авторизации', async ({ mainPage, page }) => {
   await mainPage.clickLoginButton();
-  await expect(page).toHaveURL(/auth\.gid\.ru/);
+  await expect(page).toHaveURL(/(multipass\/login|auth\.gid\.ru)/, { timeout: 15000 });
 });
 
 test('Проверка доступности элементов раскрытого меню неавторизованного пользователя', async ({

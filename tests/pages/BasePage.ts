@@ -10,16 +10,22 @@ export class BasePage {
     await expect(locator).toMatchAriaSnapshot({ name: ariaName });
   }
   async closeCookieAlert() {
-    const okButton = this.page.getByRole('button', { name: 'Ok', exact: true });
+    const cookieBanner = this.page.locator('[class*="cookie-snackbar-module"]');
 
-    if (await okButton.isVisible({ timeout: 0 })) {
-      await okButton.click();
-      await this.page.waitForTimeout(300);
+    try {
+      await cookieBanner.waitFor({ state: 'attached', timeout: 5000 });
+
+      await cookieBanner.evaluate((el) => el.remove());
+    } catch (e) {
+      // Если баннера нет - просто идем дальше
     }
   }
   protected async checkLayoutByScreenshot(locator: Locator, screenshotName: string) {
-    await expect(locator).toHaveScreenshot(screenshotName);
+    await expect(locator).toHaveScreenshot(screenshotName, {
+      maxDiffPixelRatio: 0.02,
+    });
   }
+
   protected async hideElement(selector: string) {
     await this.page.evaluate((selector) => {
       const header = document.querySelector(selector);

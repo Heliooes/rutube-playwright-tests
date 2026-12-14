@@ -7,7 +7,6 @@ for (const raw of cookiesTxt.split('\n')) {
   let line = raw;
   let httpOnly = false;
 
-  // Важный кейс: httpOnly-куки начинаются с #HttpOnly_, это НЕ комментарий
   if (line.startsWith('#HttpOnly_')) {
     httpOnly = true;
     line = line.slice('#HttpOnly_'.length);
@@ -19,7 +18,7 @@ for (const raw of cookiesTxt.split('\n')) {
   if (parts.length < 7) continue;
 
   let domain = parts[0].trim();
-  if (!domain.startsWith('.')) domain = '.' + domain; // чтобы работало и на rutube.ru, и на поддоменах
+  if (!domain.startsWith('.')) domain = '.' + domain;
 
   cookies.push({
     name: parts[5].trim(),

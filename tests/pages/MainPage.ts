@@ -43,13 +43,17 @@ export class MainPage extends BasePage {
   // actions
 
   async open() {
-    await this.page.goto('/');
+    await this.page.goto('/', { waitUntil: 'domcontentloaded', timeout: 60000 });
   }
+
   async openAddPopupList() {
     await this.headerAddButtonLocator.click();
   }
   async openNotificationsPopup() {
     await this.headerNotificationsButtonLocator.click();
+    await this.page
+      .locator('.wdp-notifications-popup-module__wrapper')
+      .waitFor({ state: 'visible', timeout: 10000 });
   }
   async clickLoginButton() {
     await this.headerLoginButtonLocator.click();

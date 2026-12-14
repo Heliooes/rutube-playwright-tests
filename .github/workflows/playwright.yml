@@ -22,11 +22,7 @@ jobs:
           node-version: lts/*
       - name: Install dependencies
         run: npm ci
-        - name: Check proxy
-        env:
-          PROXY_IP: ${{ secrets.PROXY_IP }}
-          PROXY_LOGIN: ${{ secrets.PROXY_LOGIN }}
-          PROXY_PASSWORD: ${{ secrets.PROXY_PASSWORD }}
+      - name: Check proxy
         run: |
           echo "Checking proxy format..."
           if [[ "$PROXY_IP" == http* || "$PROXY_IP" == socks* ]]; then

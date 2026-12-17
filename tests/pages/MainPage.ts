@@ -26,7 +26,7 @@ export class MainPage extends BasePage {
     this.headerLoginButtonLocator = this.page.getByRole('button', { name: 'Вход' });
     this.headerAddButtonPopupListLocator = this.page.getByRole('menu', { name: 'Добавить' });
     this.headerNotificationsPopupLocator = this.page.locator(
-      '.wdp-notifications-popup-module__wrapper',
+      '.wdp-notifications-popup-module__wrapper'
     );
     this.menuButtonLocator = this.page.getByRole('button', { name: 'Открыть меню навигации' });
     this.openMenuAriaLocator = this.page.locator('.menu-content-module__content--open');
@@ -91,6 +91,15 @@ export class MainPage extends BasePage {
     await this.checkAriaSnapshot(this.headerNotificationsPopupLocator, 'notificationsPopup.yml');
   }
   async fullMenuHasCorrectAriaSnapshot() {
+    await this.page.evaluate(() => {
+      document.querySelectorAll('a[href*="redirect.appmetrica.yandex.com"]').forEach((link) => {
+        const href = link.getAttribute('href');
+        if (href) {
+          link.setAttribute('href', href.replace(/client_id=\d+/, 'client_id=FIXED'));
+        }
+      });
+    });
+
     await this.checkAriaSnapshot(this.openMenuAriaLocator, 'fullMenuSnapshot.yml');
   }
   async profileMenuHasCorrectAriaSnapshot() {

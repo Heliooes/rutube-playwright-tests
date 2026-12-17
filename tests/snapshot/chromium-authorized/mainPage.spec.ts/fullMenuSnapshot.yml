@@ -9,6 +9,10 @@
         - /url: /feeds/plus/
         - paragraph: Кинопоиск
     - listitem:
+      - link "Мои итоги":
+        - /url: /itogi2026/
+        - paragraph: Мои итоги
+    - listitem:
       - link "Каталог":
         - /url: /categories/
         - paragraph: Каталог
@@ -33,9 +37,9 @@
         - /url: /shorts/?entry_point=3
         - paragraph: Shorts
     - listitem:
-      - link "В топе":
-        - /url: /feeds/top/
-        - paragraph: В топе
+      - link "Простоквашино":
+        - /url: /feeds/zimavprostokvashino/
+        - paragraph: Простоквашино
     - listitem:
       - link "Спорт":
         - /url: /feeds/sport/
@@ -85,6 +89,9 @@
   - region "Cкачать приложения":
     - paragraph: RUTUBE всегда с вами
     - list "Cкачать приложения":
+      - listitem:
+        - link "Приложение":
+          - /url: https://redirect.appmetrica.yandex.com/serve/102092958928533372?user_id=83393364&client_id=FIXED&utm_source=rutube.ru&utm_medium=referral&utm_campaign=landing_app
       - listitem:
         - link "Инструкции для ТВ":
           - /url: https://rutube.ru/app/#about
